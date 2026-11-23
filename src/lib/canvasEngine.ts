@@ -68,6 +68,18 @@ function setRotationSnap(on: boolean) {
 setRotationSnap(true)
 
 /**
+ * 直线命中填充（屏幕像素）：fabric.Line 的 containsPoint 走 lineCoords（包围盒），
+ * 而水平线高≈strokeWidth(1.5px)、竖线宽≈1.5px —— 不放大就几乎点不中。
+ * padding 只在 calcLineCoords（命中多边形）与选中框/控制点绘制里生效：
+ *  - getBoundingRect(true)/aCoords 不含它 → 吸附、跨对象引用、纸内判定、导出几何全不受影响；
+ *  - 它不在 stateProperties / toObject 里 → 不写进 JSON，旧存档载入自动带上。
+ * 且 padding 施加在 vpt 变换之后，等于「屏幕 8px 容差」，任何缩放下手感一致。
+ * 挂 prototype 一次覆盖所有 Line（新建 / 模板 / 载入 / 复制粘贴），编组内的线由组整体命中。
+ */
+const LINE_HIT_PADDING_PX = 8
+fabric.Line.prototype.padding = LINE_HIT_PADDING_PX
+
+/**
  * 直线的视觉长度（px）= 两端点距离。
  * 不用 `width`/`height`：它们对直线只是**水平/垂直分量**（竖线宽≈0、横线高≈0），
  * 表达不了斜线长度；`x2-x1` 才是几何真值（fabric 渲染端点就是 ±width/2，
