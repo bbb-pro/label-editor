@@ -12,6 +12,7 @@ import {
   Redo2,
   LayoutTemplate,
   CircleHelp,
+  ExternalLink,
 } from 'lucide-react'
 
 interface TopBarProps {
@@ -171,6 +172,21 @@ export default function TopBar(props: TopBarProps) {
           +
         </Button>
       </div>
+
+      <Separator orientation="vertical" className="mx-1 h-6" />
+
+      {/* 站外入口：新标签打开主站工具集，不离开编辑器 */}
+      <Button variant="ghost" size="sm" asChild title="打开 057300.xyz 其他工具">
+        <a
+          href="https://057300.xyz"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="其他工具"
+        >
+          <ExternalLink className="mr-1 h-4 w-4" />
+          <span className="hidden sm:inline">其他工具</span>
+        </a>
+      </Button>
     </header>
   )
 }
